@@ -1,4 +1,4 @@
-# Data and code for: Interval matching leaves no within-subject disease effect while between-subject divergence persists in IBD metagenomes
+# Data and code for: Interval matching leaves no detectable within-subject disease effect while between-subject divergence persists in IBD metagenomes
 
 Analysis code, data tables and result files for the manuscript (npj *Biofilms and Microbiomes* submission).
 
