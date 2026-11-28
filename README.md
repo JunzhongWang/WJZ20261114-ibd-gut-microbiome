@@ -2,6 +2,12 @@
 
 Analysis code, data tables and result files for the manuscript (npj *Biofilms and Microbiomes* submission).
 
+> **Where the archive is.** This repository is the metadata index, not the archive — it carries
+> four files, `README.md`, `CITATION.cff`, `NOTICE` and `LICENSE`. The 33.4 MB archive holding
+> everything section 1 lists is attached to the [v1.1.0 release](https://github.com/JunzhongWang/WJZ20261114-ibd-gut-microbiome/releases/tag/v1.1.0)
+> and deposited on Zenodo ([10.5281/zenodo.24210660](https://doi.org/10.5281/zenodo.24210660)).
+> Sections 1 and 4 below describe the archive root; run those commands there, not here.
+
 **Version:** v1.1.0 · **Released:** 2026-11-28
 **Supersedes:** v1.0.1 (2026-11-14) · **Concept DOI:** 10.5281/zenodo.24210660 (always resolves to the newest version)
 **Code:** Python 3 (standard library; parts of the strain and subject-level analyses additionally use NumPy) + four small R helpers + a GT-Pro cloud runbook · **License:** MIT (code), CC BY 4.0 (derived tables and data matrices)
