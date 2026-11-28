@@ -1,0 +1,21 @@
+NOTICE
+======
+
+This archive is released under two licences, by content type.
+
+  Code           MIT                 see LICENSE
+  data/          CC BY 4.0           https://creativecommons.org/licenses/by/4.0/
+  results/       CC BY 4.0
+  gtpro/         MIT (runbook and scripts)
+
+The MIT licence in LICENSE covers the software in pipeline/, tools/ and the
+scripts in gtpro/. The CC BY 4.0 licence covers the derived data tables and
+matrices under data/ and results/ (species and pathway abundance matrices,
+cohort tables, distance matrices, result tables and figure sources), which are
+reprocessings of public cohorts rather than original sequencing by the authors.
+
+The Zenodo record for this archive carries CC BY 4.0 as its single record-level
+licence; the MIT terms for the code are unaffected by that choice.
+
+If you reuse the tables, please cite the article and this archive. See README.md
+section 5 and CITATION.cff.

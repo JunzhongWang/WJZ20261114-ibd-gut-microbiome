@@ -114,8 +114,8 @@ rendered from those same SVG sources.
 
 ## 6. Licence
 
-Code: MIT. Derived tables and data matrices (`data/`, `results/`): CC BY 4.0. If you reuse the tables,
-please cite the article and this archive.
+Code: MIT, in `LICENSE`. Derived tables and data matrices (`data/`, `results/`): CC BY 4.0, recorded in
+`NOTICE`. If you reuse the tables, please cite the article and this archive.
 
 ## 7. Contact
 
