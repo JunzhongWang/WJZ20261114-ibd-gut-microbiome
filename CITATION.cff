@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these result files, please cite the article below and this archive."
-title: "Interval matching leaves no within-subject disease effect while between-subject divergence persists in IBD metagenomes - analysis code and result files"
+title: "Interval matching leaves no detectable within-subject disease effect while between-subject divergence persists in IBD metagenomes - analysis code and result files"
 version: v1.1.0
 date-released: 2026-11-28
 license: MIT
@@ -44,7 +44,7 @@ keywords:
   - within-subject turnover
 preferred-citation:
   type: article
-  title: "Interval matching leaves no within-subject disease effect while between-subject divergence persists in IBD metagenomes"
+    title: "Interval matching leaves no detectable within-subject disease effect while between-subject divergence persists in IBD metagenomes"
   year: 2026
   journal: "npj Biofilms and Microbiomes"
   authors:
