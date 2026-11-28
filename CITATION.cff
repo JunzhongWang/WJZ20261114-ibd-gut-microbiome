@@ -3,7 +3,9 @@ message: "If you use this code or these result files, please cite the article be
 title: "Interval matching leaves no detectable within-subject disease effect while between-subject divergence persists in IBD metagenomes - analysis code and result files"
 version: v1.1.0
 date-released: 2026-11-28
-license: MIT
+license:
+  - "MIT"
+  - "CC-BY-4.0"
 type: software
 doi: 10.5281/zenodo.24210660
 repository-code: https://github.com/JunzhongWang/WJZ20261114-ibd-gut-microbiome
