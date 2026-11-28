@@ -13,7 +13,7 @@ authors:
     affiliation: "Department of Infectious Diseases, Union Hospital, Tongji Medical College, Huazhong University of Science and Technology"
   - family-names: "Liang"
     given-names: "Man"
-    affiliation: "Huazhong University of Science and Technology"
+    affiliation: "Department of Forensic Medicine, Tongji Medical College, Huazhong University of Science and Technology"
   - family-names: "Huang"
     given-names: "Xiaoya"
     affiliation: "Department of Infectious Diseases, Union Hospital, Tongji Medical College, Huazhong University of Science and Technology"
@@ -25,7 +25,7 @@ authors:
     affiliation: "Department of Infectious Diseases, Union Hospital, Tongji Medical College, Huazhong University of Science and Technology"
   - family-names: "Cheng"
     given-names: "Chuan"
-    affiliation: "Department of Infectious Diseases, Union Hospital, Tongji Medical College, Huazhong University of Science and Technology"
+    affiliation: "Information and Data Center, Union Hospital, Tongji Medical College, Huazhong University of Science and Technology"
   - family-names: "Wang"
     given-names: "Junzhong"
     affiliation: "Department of Infectious Diseases, Union Hospital, Tongji Medical College, Huazhong University of Science and Technology"
@@ -40,11 +40,12 @@ keywords:
   - sampling interval
   - estimator bias
   - interval standardisation
+  - visit schedule
   - between-subject divergence
   - within-subject turnover
 preferred-citation:
   type: article
-    title: "Interval matching leaves no detectable within-subject disease effect while between-subject divergence persists in IBD metagenomes"
+  title: "Interval matching leaves no detectable within-subject disease effect while between-subject divergence persists in IBD metagenomes"
   year: 2026
   journal: "npj Biofilms and Microbiomes"
   authors:

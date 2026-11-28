@@ -14,8 +14,8 @@ matrices under data/ and results/ (species and pathway abundance matrices,
 cohort tables, distance matrices, result tables and figure sources), which are
 reprocessings of public cohorts rather than original sequencing by the authors.
 
-The Zenodo record for this archive carries CC BY 4.0 as its single record-level
-licence; the MIT terms for the code are unaffected by that choice.
+The Zenodo record for this archive declares both CC BY 4.0 and MIT at record
+level, matching the split above; neither choice narrows the terms stated here.
 
 If you reuse the tables, please cite the article and this archive. See README.md
-section 5 and CITATION.cff.
+section 6 and CITATION.cff.
