@@ -3,13 +3,13 @@
 Analysis code, data tables and result files for the manuscript (npj *Biofilms and Microbiomes* submission).
 
 > **Where the archive is.** This repository is the metadata index, not the archive — it carries
-> four files, `README.md`, `CITATION.cff`, `NOTICE` and `LICENSE`. The 33.4 MB archive holding
-> everything section 1 lists is attached to the [v1.1.0 release](https://github.com/JunzhongWang/WJZ20261114-ibd-gut-microbiome/releases/tag/v1.1.0)
+> four files, `README.md`, `CITATION.cff`, `NOTICE` and `LICENSE`. The 33.0 MB archive holding
+> everything section 1 lists is attached to the [v1.1.2 release](https://github.com/JunzhongWang/WJZ20261114-ibd-gut-microbiome/releases/tag/v1.1.2)
 > and deposited on Zenodo ([10.5281/zenodo.24210660](https://doi.org/10.5281/zenodo.24210660)).
 > Sections 1 and 4 below describe the archive root; run those commands there, not here.
 
-**Version:** v1.1.0 · **Released:** 2026-11-28
-**Supersedes:** v1.0.1 (2026-11-14) · **Concept DOI:** 10.5281/zenodo.24210660 (always resolves to the newest version)
+**Version:** v1.1.2 · **Released:** 2026-12-02
+**Supersedes:** v1.1.1 (2026-11-30); v1.1.0 (2026-11-28); v1.0.1 (2026-11-14) · **Concept DOI:** 10.5281/zenodo.24210660 (always resolves to the newest version)
 **Code:** Python 3 (standard library; parts of the strain and subject-level analyses additionally use NumPy) + four small R helpers + a GT-Pro cloud runbook · **License:** MIT (code), CC BY 4.0 (derived tables and data matrices)
 
 This version belongs to the resubmission. The estimator changed from band matching (E2) to interval
@@ -17,12 +17,35 @@ standardisation (E3), the validation cohort is 12 healthy and 20 IBD subjects ra
 `results/ac/` is new. **v1.0.1 remains the authoritative archive for the numbers in the earlier
 submission.** What moved, and why, is in `RELEASE_NOTES_v1.1.0.md`.
 
+**v1.1.1 replays the bias simulation with the subject in it.** The false-positive
+curve in Fig. 5B was drawn from pairs sampled independently, so its null
+dispersion was that of the 5,466 pairs (0.011 on the log scale) rather than of
+the 65 subjects who supply them (0.078); a false-positive rate is bias divided
+by standard error, so the printed curve was about eight times too steep and put
+1.00 where the cohort puts 0.13. `ac_c2_simulate.py` now carries a subject
+intercept (`u^2 + sigma^2` equals the marginal variance, `b_sd` equals the SD of
+pair means over sqrt 2), `ac_c2_metric.py` runs the three distance measures under
+the same clustering, and `ac_c2_e4.py` draws its subject level on the same scale
+as its residual. Recomputed: 0.05 / 0.13 / 0.33 / 0.81 at dE = 0 / 0.5 / 1 / 2
+for the unmatched estimator, both comparators at or below 0.08, and the
+first-four-visit mean no longer protected (0.05 to 0.16). The five `c2_*.csv`
+tables and both Fig. 5B files are regenerated; nothing else in `results/` moves.
+Thirteen files that post-date the v1.1.0 seal are included as well -- the G2 and G3 scripts and tables behind Supplementary Tables 1 and 2, the per-distance Mann-Whitney table behind the rank tests, and the activity-restricted bootstrap behind 1.04 (0.81-1.32); v1.1.0 could not rebuild either supplementary table from what it shipped. What changed, and what did not, is in `RELEASE_NOTES_v1.1.1.md`.
+
+**v1.1.2 adds the form-free check and repairs two inherited tables.** The manuscript reads R
+off fourteen log-spaced bins with no fitted curve (1.06 against 1.08, 0.93 against 0.98, and a
+form-free slope of -0.007 +/- 0.023); that analysis was written on 2026-12-02, after the v1.1.1
+seal, and is now shipped as `ac_form_free_ibd.py` plus five `form_free_*.csv` tables. Two files
+that v1.1.1 should have refreshed -- `c2_measured_anchors.csv` and `c2_params.json` -- were
+carried over from v1.1.0 by the whitelist stager and are corrected here. Neither repair moves a
+number in the paper. What changed, and what did not, is in `RELEASE_NOTES_v1.1.2.md`.
+
 ## 1. What this archive contains
 
 | Path | What it is |
 |---|---|
-| `pipeline/` | Analysis pipeline for every figure and table in the paper. `ibd_build_cohort.py` builds the matched-interval cohort from the public inputs; `ac_e3_realdata.py` computes R under the three estimators; `ac_subject_level.py`, `ac_within_effect_size.py`, `ac_e3_tau_sensitivity.py` and `ac_e3_ratio_ci.py` produce the subject-level tests, the equivalence bounds, the interval sweep and the paired ratio intervals; `snv*.py` reproduce the strain layer from the GT-Pro aggregation; `ac_fig*.py` and `ibd_*fig*.py` draw the figures. `fetch_cmd3_direct.py` / `fetch_pathways.py` / `rda_extract*.R` reproduce the curatedMetagenomicData retrieval chain that produced `data/`. |
-| `results/ac/` | **New in v1.1.0.** Every table behind the interval-standardised estimator and the analyses added for the resubmission: `e3_real.csv` (E1/E2/E3 per group), `e3_compare.csv` (case-to-reference ratios with intervals), `e3_robust.csv`, `e3_functional.csv`, `e3_tau_sensitivity.csv` and `e3_tau_slopes.csv` (sweep of the shared interval from 15 to 240 days), `e3_ratio_paired.csv` (taxonomic-to-functional ratio, paired bootstrap), `within_effect_size.csv`, `c1_*.csv` (bias model), `c2_*.csv` (simulation), `a_contrasts.csv` (equivalence tests), `subj_level_*.csv`, `validation_control_*.csv`, `review_w*.csv`, plus the written reports that go with them. |
+| `pipeline/` | Analysis pipeline for every figure and table in the paper. `ibd_build_cohort.py` builds the matched-interval cohort from the public inputs; `ac_e3_realdata.py` computes R under the three estimators; `ac_subject_level.py`, `ac_within_effect_size.py`, `ac_e3_tau_sensitivity.py` and `ac_e3_ratio_ci.py` produce the subject-level tests, the equivalence bounds, the interval sweep and the paired ratio intervals; `snv*.py` reproduce the strain layer from the GT-Pro aggregation; `ac_form_free_ibd.py` reads R off log-spaced bins with no fitted form; `ac_fig*.py` and `ibd_*fig*.py` draw the figures. `fetch_cmd3_direct.py` / `fetch_pathways.py` / `rda_extract*.R` reproduce the curatedMetagenomicData retrieval chain that produced `data/`. |
+| `results/ac/` | **New in v1.1.0.** Every table behind the interval-standardised estimator and the analyses added for the resubmission: `e3_real.csv` (E1/E2/E3 per group), `e3_compare.csv` (case-to-reference ratios with intervals), `e3_robust.csv`, `e3_functional.csv`, `e3_tau_sensitivity.csv` and `e3_tau_slopes.csv` (sweep of the shared interval from 15 to 240 days), `e3_ratio_paired.csv` (taxonomic-to-functional ratio, paired bootstrap), `within_effect_size.csv`, `c1_*.csv` (bias model), `c2_*.csv` (simulation; recomputed in v1.1.1 with the subject in the draw), `a_contrasts.csv` (equivalence tests), `subj_level_*.csv`, `validation_control_*.csv`, `review_w*.csv`, `form_free_*.csv` (the form-free binning check, added in v1.1.2), plus the written reports that go with them. |
 | `results/ibd2/` | Results carried over from v1.0.1 and refreshed: cohort tables, R per group and per interval band, functional-layer results, strain-marker results, the SNV layer (`snv*.csv`, documented in `README_snv.md`), flare/medication contrasts, figure sources (`figs/`, `png/`) and per-subject marker presence matrices (`marker/`). |
 | `gtpro/` | Runbook for the strain-level (SNV) extension: GT-Pro genotyping of 1,886 metagenomes against the 53-million-variant catalogue (881 species, 20190723 release) on AWS Spot (`gtpro/README.md`, `DEPLOY_aws.md`). Manifest design, filtering, aggregation, self-test harness, cloud scripts (`aws/`) and catalogue metadata. The 32 GB of raw GT-Pro output is **not** redistributed; `results/ibd2/snv*.csv` hold the derived summaries. |
 | `data/HMP_2019_ibdmdb/` | **Input data** for the Multi'omics cohort (PRJNA398089, cMD3 reprocessing): `species.csv`/`species.tsv`, `meta.csv`, `pathway.tsv` (HUMAnN 3) and the unstratified pathway extract. |
@@ -86,6 +109,7 @@ python3 pipeline/sens_prism_taxfunc_ibd.py       # -> results/ac/validation_cont
 python3 pipeline/ac_e3_functional.py             # -> results/ac/e3_functional*.csv
 python3 pipeline/ibd_functional.py --boot 500    # -> functional_*.csv
 python3 pipeline/ibd_pathways.py                 # -> pathway_targeted.csv, pathway_variability.csv
+python3 pipeline/ac_form_free_ibd.py             # -> results/ac/form_free_*.csv  [needs e3_functional_compare.csv]
 
 # ---- stage 5: strain markers and SNV layer -----------------------------------
 python3 pipeline/ibd_strain_markers.py           # -> marker_R*.csv
